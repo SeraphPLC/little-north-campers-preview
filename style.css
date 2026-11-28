@@ -304,3 +304,7 @@ html{scroll-padding-top:85px}section[id]{scroll-margin-top:0}
 #experience-map .geo-place-labels text{paint-order:stroke;stroke:#f4f1e5;stroke-width:3.5px;stroke-linejoin:round}
 #experience-map .geo-highway-labels text{paint-order:stroke;stroke:#e9e8d9;stroke-width:2px}
 #atlas-map .geo-roads{pointer-events:none}
+
+/* R1.11: headquarters emphasis; actual city location, not a pickup address. */
+#experience-map .gateway-marker text,.atlas-hq-label{paint-order:stroke;stroke:#f4f1e5;stroke-width:3px;stroke-linejoin:round}
+#atlas-map .atlas-hq .atlas-bubble{stroke:#183b34;stroke-width:2.5}

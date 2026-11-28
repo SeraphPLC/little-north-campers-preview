@@ -10,7 +10,7 @@
  function legs(items){
   if(!items.length)return [];
   const points=items.map(c=>({name:stopName(c),query:query(c)}));
-  if($("rb-roundtrip").checked){const hub={name:"Anchorage (city reference)",query:"Anchorage, Alaska"};points.unshift(hub);points.push(hub)}
+  if($("rb-roundtrip").checked){const hub={name:"Wasilla (city reference)",query:"Wasilla, Alaska"};points.unshift(hub);points.push(hub)}
   const result=[];
   for(let i=1;i<points.length;i++){const from=points[i-1],to=points[i];if(from.query===to.query)continue;result.push({name:from.name+" to "+to.name,url:"https://www.google.com/maps/dir/?"+new URLSearchParams({api:"1",origin:from.query,destination:to.query,travelmode:"driving"}).toString()})}
   return result
