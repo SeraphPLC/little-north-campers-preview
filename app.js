@@ -47,5 +47,8 @@
     if(!v){output.textContent="Enter valid values in the four fields.";return}
     output.textContent="Illustrative hybrid: "+money(v.own)+" · Other vehicle: "+money(v.other)+" · "+(v.difference>=0?money(v.difference)+" less for the hybrid":money(-v.difference)+" more for the hybrid");
   }
-  fuel.addEventListener("input",fuelRefresh);fuel.addEventListener("submit",e=>{e.preventDefault();fuelRefresh()});fuelRefresh();refresh();
+  fuel.addEventListener("input",fuelRefresh);fuel.addEventListener("submit",e=>{e.preventDefault();fuelRefresh()});fuel.addEventListener("reset",()=>setTimeout(fuelRefresh,0));
+  const share=$("share-preview"),shareStatus=$("share-status"),shareUrl=$("share-url");
+  share.addEventListener("click",async()=>{try{if(!navigator.clipboard||typeof navigator.clipboard.writeText!=="function")throw Error("Clipboard unavailable");await navigator.clipboard.writeText(shareUrl.href);shareStatus.textContent="Preview link copied. Share it with anyone."}catch(e){shareStatus.textContent="Copy or share the preview link above using your browser."}});
+  fuelRefresh();refresh();
 })();
