@@ -188,3 +188,60 @@ html{scroll-padding-top:85px}section[id]{scroll-margin-top:0}
   #camper .camper-card p{font-size:.94rem}
   #camper .camper-art-label{left:8px;bottom:8px;font-size:.72rem}
 }
+/* R1.8 traveler roadbook: no external embeds, no automatic requests. */
+.rb-planner-link{color:#f5dca8;font-weight:750;text-decoration:underline}
+#travel-guide{padding-top:clamp(54px,7vw,94px);padding-bottom:clamp(54px,7vw,94px)}
+#travel-guide [hidden]{display:none!important}
+#travel-guide h2{font-size:clamp(2.45rem,5vw,4.3rem);line-height:1.05}
+.rb-heading{max-width:960px;margin-bottom:30px}
+.rb-shortcuts{display:flex;gap:16px 22px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.rb-shortcuts a{display:inline-flex;align-items:center;min-height:44px}
+.rb-notice{background:#e7ece3;border-left:4px solid #976a33;padding:18px 22px;line-height:1.6;font-size:.94rem;color:#24483e;margin-bottom:36px}
+.rb-explore>div:first-child h3,.rb-resources>h3,.rb-ready>h3{font-family:Georgia,"Times New Roman",serif;color:#183b34;font-size:clamp(1.7rem,3vw,2.55rem);margin:8px 0 16px;line-height:1.12}
+.rb-controls{padding:18px 20px;background:#e7ece3;border:1px solid #c9d3c8;border-radius:9px;margin:16px 0 24px}
+.rb-filter-grid{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:16px}
+.rb-filter-grid label{display:block;font-size:.85rem;font-weight:750;margin:0 0 6px;color:#183b34}
+.rb-filter-grid select,.rb-filter-grid input{width:100%;min-width:0;min-height:46px;border:1px solid #718b7d;background:#fff;color:#172b24;padding:9px 12px;border-radius:5px;font:inherit}
+#rb-results{margin:14px 0 0;font-size:.88rem;color:#294c40}
+.rb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rb-stop{display:flex;flex-direction:column;min-width:0;border:1px solid #ccd7ca;background:#faf8f1;border-radius:10px;padding:20px}
+.rb-stop-top{flex:1}
+.rb-type{display:inline-block;padding:5px 8px;border-radius:3px;background:#183b34;color:#fff;font-size:.73rem;font-weight:700;line-height:1.35}
+.rb-area{color:#425c51;font-size:.76rem;font-weight:650;margin:12px 0 5px}
+.rb-stop h3{font-family:Georgia,"Times New Roman",serif;color:#183b34;font-size:1.36rem;line-height:1.18;margin:0 0 10px}
+.rb-note{font-size:.91rem;line-height:1.55;margin:0;color:#304d43}
+.rb-links{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:13px}
+.rb-links a{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:#183b34;font-weight:700;text-decoration:underline;font-size:.83rem}
+.js .rb-add{display:flex;align-items:center;gap:9px;min-height:44px;border-top:1px solid #d4dcd0;margin-top:8px;padding-top:7px;font-size:.86rem;font-weight:650;cursor:pointer}
+.rb-add input,.rb-check-control input{width:20px;height:20px;accent-color:#183b34;flex-shrink:0}
+.rb-selection{margin:28px 0 40px;padding:25px;background:#183b34;color:#fff;border-radius:10px}
+.js .rb-selection{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
+.rb-selection .eyebrow{color:#e8c991}
+.rb-selection h3{font-size:1.65rem;color:white;margin:0 0 10px}
+.rb-selection .fine{color:#e5ece7}
+#rb-selected-list{padding-left:20px;margin:9px 0}
+.rb-save-actions{display:grid;gap:10px}
+.rb-save-actions .button{background:#d9b376;color:#172b24;min-height:48px}
+.rb-clear{min-height:44px;border:1px solid #d5e0d8;color:#fff;background:transparent;border-radius:5px;font:inherit;cursor:pointer}
+.rb-clear:disabled{opacity:.65;cursor:default}
+.rb-save-actions .textlink{color:#fff;min-height:44px;display:flex;align-items:center;text-decoration:underline}
+.rb-resources{margin-top:38px;scroll-margin-top:100px}
+.rb-resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}
+.rb-resource{border-top:2px solid #9caa9b;background:#e7ece3;padding:18px 18px 20px;border-radius:0 0 7px 7px}
+.rb-resource .eyebrow{font-size:.65rem;color:#405c50;letter-spacing:.08em;margin:0}
+.rb-resource h3{font-size:1.12rem;margin:6px 0}
+.rb-resource h3 a{display:inline-flex;gap:6px;align-items:center;min-height:44px;color:#183b34;text-decoration:underline}
+.rb-resource p:last-child{color:#304d43;font-size:.88rem;line-height:1.5;margin:0}
+.rb-aurora{background:#183b34;color:#fff;padding:24px;border-radius:9px;margin:20px 0 35px}
+.rb-aurora h3{font-family:Georgia,"Times New Roman",serif;font-size:1.7rem;margin:6px 0 10px}
+.rb-aurora .eyebrow{color:#e8c991}
+.rb-aurora p:last-child{line-height:1.6;max-width:900px;margin-bottom:0}
+.rb-ready{margin-top:38px}
+.rb-checks{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px}
+.rb-checks li{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid #bfcdbf;padding:8px 0 12px;font-size:.94rem}
+.js .rb-check-control{display:flex;align-items:center;gap:8px;min-height:44px;flex-shrink:0;font-size:.82rem;cursor:pointer}
+@media(max-width:900px){.rb-grid,.rb-resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rb-filter-grid{grid-template-columns:1fr 1fr}.rb-filter-grid>div:last-child{grid-column:1/-1}.js .rb-selection{grid-template-columns:1fr;gap:12px}}
+@media(max-width:560px){.rb-grid,.rb-resource-grid,.rb-filter-grid{grid-template-columns:1fr}.rb-shortcuts{display:grid;gap:8px}.rb-stop{padding:19px}.rb-controls{padding:16px}.rb-notice{padding:15px}.rb-checks li{display:block}.rb-check-control{margin-top:8px}.rb-selection{padding:21px}.rb-shortcuts .button{justify-content:center}}
+
+/* Retain native select semantics with a consistent WebKit touch target. */
+.rb-filter-grid select{-webkit-appearance:none;appearance:none;min-height:48px;padding:12px 38px 12px 12px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%23183b34' fill='none' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center/16px 16px}
