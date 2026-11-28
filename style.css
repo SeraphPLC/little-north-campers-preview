@@ -132,3 +132,59 @@ html{scroll-padding-top:85px}section[id]{scroll-margin-top:0}
 @media(max-width:1100px){#camper .camper-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}#camper .real-prius-reference{display:block}}
 @media(max-width:760px){#camper .camper-spec-row{grid-template-columns:1fr;gap:20px}#camper .real-prius-reference{display:grid}}
 @media(max-width:560px){#camper .camper-gallery{gap:12px}#camper .camper-card figcaption{padding:11px 10px}#camper .camper-card .eyebrow{font-size:.58rem}#camper .camper-card h3{font-size:1rem}#camper .camper-card p{font-size:.78rem}#camper .camper-art-label{left:4px;bottom:4px;padding:4px;font-size:.55rem;max-width:calc(100% - 8px)}#camper .real-prius-reference{display:block}}
+
+/* R1.7 — image-led editorial composition. Approved artwork remains exact. */
+@media screen and (min-width:901px){
+  .hero{grid-template-columns:minmax(0,57%) minmax(0,43%)}
+  .hero-photo{grid-column:1;grid-row:1;order:0}
+  .hero-inner{grid-column:2;grid-row:1;order:0;min-width:0}
+  .hero h1{font-size:clamp(2.6rem,5.1vw,5.35rem)}
+  .hero-photo .photo-credit{left:0;right:auto}
+}
+@media screen and (min-width:901px) and (max-width:1100px){
+  .hero{grid-template-columns:minmax(0,53%) minmax(0,47%)}
+}
+#camper.intro>div:first-child{max-width:840px;margin-bottom:26px}
+#camper.intro h2{font-size:clamp(2.35rem,4.35vw,4.05rem);line-height:1.06}
+#camper .camper-gallery-note{margin-bottom:24px;padding:12px 16px;background:#eeece2;font-size:.92rem}
+#camper .camper-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);align-items:stretch}
+#camper .camper-card{border-color:#d8ddd4;background:#faf8f1;border-radius:10px}
+#camper .camper-card img{aspect-ratio:1.45;object-fit:cover}
+#camper .camper-card figcaption{padding:19px 18px 23px}
+#camper .camper-card .eyebrow{font-size:.68rem;letter-spacing:.075em}
+#camper .camper-card h3{font-size:1.25rem}
+#camper .camper-card p{font-size:.93rem;line-height:1.55}
+#camper .camper-art-label{font-size:.72rem;padding:6px 9px}
+#camper .camper-feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;background:#e9eee5}
+#camper .camper-feature .camper-card-media{align-self:stretch;display:flex;align-items:center;background:#1d2d2a}
+#camper .camper-feature img{aspect-ratio:auto;object-fit:contain}
+#camper .camper-feature figcaption{padding:clamp(24px,4vw,56px)}
+#camper .camper-feature h3{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(1.8rem,3.15vw,3.25rem);line-height:1.08;margin:14px 0 16px;color:#183b34}
+#camper .camper-feature p{font-size:1.02rem;max-width:35ch}
+#camper .camper-feature .camper-feature-note{font-size:.83rem;margin-top:18px;color:#415a50;line-height:1.5}
+#camper .camper-spec-row{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);margin-top:40px;align-items:center}
+#camper .real-prius-reference{display:block;border:1px solid #ccd7ca;background:#e9eee5}
+#camper .real-prius-reference img{aspect-ratio:auto;object-fit:contain;width:100%;display:block}
+#camper .real-prius-reference figcaption{padding:22px;font-size:.9rem}
+#camper .real-prius-reference figcaption strong{font-size:1.12rem}
+#camper .camper-plan h3{font-size:clamp(1.65rem,2.4vw,2.4rem);font-family:Georgia,"Times New Roman",serif;color:#183b34}
+#camper .camper-plan .checklist{margin-bottom:18px}
+@media(max-width:760px){
+  #camper .camper-feature{display:block}
+  #camper .camper-feature figcaption{padding:24px}
+  #camper .camper-spec-row{grid-template-columns:1fr;margin-top:28px;gap:26px}
+  #camper .camper-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  #camper .camper-gallery .camper-card:last-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+}
+@media(max-width:560px){
+  #camper.intro>div:first-child{margin-bottom:22px}
+  #camper .camper-gallery-note{font-size:.9rem}
+  #camper .camper-gallery{grid-template-columns:1fr;gap:18px}
+  #camper .camper-gallery .camper-card:last-child{display:block;grid-column:auto}
+  #camper .camper-card figcaption{padding:18px 18px 21px}
+  #camper .camper-feature figcaption{padding:24px 20px}
+  #camper .camper-feature h3{font-size:2rem}
+  #camper .camper-card .eyebrow{font-size:.68rem}
+  #camper .camper-card p{font-size:.94rem}
+  #camper .camper-art-label{left:8px;bottom:8px;font-size:.72rem}
+}
