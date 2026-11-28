@@ -290,3 +290,17 @@ html{scroll-padding-top:85px}section[id]{scroll-margin-top:0}
 #atlas-location{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 
 .atlas-legend-visitor{background:#214e42}.atlas-legend-camp{background:#966224}.atlas-legend-scenic{background:#236783}.atlas-legend-hub{background:#684d74}
+
+/* R1.10: real generalized road corridors, locally rendered. */
+#experience-map .geo-roads path[data-members~="interior"]{stroke:#315649;stroke-width:4.5}
+#experience-map .geo-roads path[data-members~="kenai"]{stroke:#946120;stroke-width:4.5}
+#experience-map .geo-roads path[data-members~="coast"]{stroke:#236b88;stroke-width:4.5}
+#experience-map[data-active="custom"] .geo-roads path[data-members="coast kenai"]{stroke:#236b88;stroke-width:5.2}
+#experience-map .geo-roads path[data-members=""]{stroke:#8a9b8d;stroke-width:2.2}
+#experience-map[data-active="coast"] .geo-roads path:not([data-members~="coast"]),#experience-map[data-active="kenai"] .geo-roads path:not([data-members~="kenai"]),#experience-map[data-active="interior"] .geo-roads path:not([data-members~="interior"]){stroke:#9da99b;stroke-width:2.2;opacity:.75}
+#experience-map[data-active="kenai"] .geo-roads path[data-members~="kenai"]{stroke:#946120;stroke-width:5.2}
+#experience-map[data-active="coast"] .geo-roads path[data-members~="coast"]{stroke:#236b88;stroke-width:5.2}
+#experience-map[data-active="interior"] .geo-roads path[data-members~="interior"]{stroke:#315649;stroke-width:5.2}
+#experience-map .geo-place-labels text{paint-order:stroke;stroke:#f4f1e5;stroke-width:3.5px;stroke-linejoin:round}
+#experience-map .geo-highway-labels text{paint-order:stroke;stroke:#e9e8d9;stroke-width:2px}
+#atlas-map .geo-roads{pointer-events:none}
