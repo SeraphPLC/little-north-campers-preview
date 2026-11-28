@@ -9,8 +9,18 @@
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("open")){closeMenu();menu.focus()}});
   window.matchMedia("(min-width: 901px)").addEventListener("change",closeMenu);
   function itinerary(){const info=L.routes[route.value]||L.routes.custom;const list=$("itinerary");list.replaceChildren();for(const item of info.items){const li=document.createElement("li");li.textContent=item;list.append(li)}}
+  function syncMap(){
+    const key=Object.hasOwn(L.routes,route.value)?route.value:"custom",info=L.routes[key];
+    const map=$("experience-map");
+    const changed=map.dataset.active!==key;
+    map.dataset.active=key;
+    if(changed&&key!=="custom")document.querySelectorAll("[data-directions]").forEach(d=>d.open=d.dataset.directions===key);
+    document.querySelectorAll("[data-map-route]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mapRoute===key)));
+    const message=key==="custom"?"All routes shown. Select a route to highlight it and load the trip estimator.":info.name+" highlighted. Suggested trip: "+info.nights+" nights; your actual dates are editable.";
+    if($("map-status").textContent!==message)$("map-status").textContent=message;
+  }
   function refresh(){
-    status.textContent="";itinerary();
+    status.textContent="";itinerary();syncMap();
     const q=L.quote(start.value,end.value);const selected=L.routes[route.value]||L.routes.custom;const warning=$("itinerary-warning");warning.textContent=q&&selected.nights&&q.nights<selected.nights?"Your selected stay is shorter than this suggested route. Adapt the itinerary or choose more nights.":"";
     const validStart=L.endFor(start.value,1);
     if(validStart){end.min=validStart;end.max=L.endFor(start.value,30)}else{end.min="2027-05-02";end.max="2027-10-01"}
@@ -31,12 +41,13 @@
     if(focus){(window.matchMedia("(max-width: 900px)").matches?form:$("planner")).scrollIntoView({block:"start"});route.focus({preventScroll:true})}
   }
   document.querySelectorAll(".route-select").forEach(b=>b.addEventListener("click",()=>selectRoute(b.dataset.route,true)));
+  document.querySelectorAll("[data-map-route]").forEach(b=>b.addEventListener("click",()=>selectRoute(b.dataset.mapRoute,false)));
   route.addEventListener("change",()=>selectRoute(route.value,false));
   form.addEventListener("input",refresh);form.addEventListener("change",refresh);
   form.addEventListener("submit",e=>{
     e.preventDefault();const q=refresh();if(!q){status.textContent="Please correct your travel dates.";return}
     const info=L.routes[route.value]||L.routes.custom;
-    const summary=["LITTLE NORTH CAMPERS — PRE-LAUNCH TRIP PLAN",info.name,start.value+" to "+end.value,travelers.value+" traveler(s)",q.nights+" nights","Base: "+money(q.base),"Illustrative taxes: "+money(q.state+q.city),"Estimate: "+money(q.total),"Insurance and other fees excluded. No reservation, availability guarantee or payment.","","SUGGESTED ITINERARY (adapt to dates and actual conditions)",...info.items,...(info.nights&&q.nights<info.nights?["NOTE: This suggested route is longer than the selected stay. Adapt it to your actual dates."]:[]),"","Check official conditions: https://511.alaska.gov/ and https://www.nps.gov/state/ak/index.htm"].join("\n");
+    const summary=["LITTLE NORTH CAMPERS — PRE-LAUNCH TRIP PLAN",info.name,start.value+" to "+end.value,travelers.value+" traveler(s)",q.nights+" nights","Base: "+money(q.base),"Illustrative taxes: "+money(q.state+q.city),"Estimate: "+money(q.total),"Insurance and other fees excluded. No reservation, availability guarantee or payment.","","SUGGESTED ITINERARY (adapt to dates and actual conditions)",...info.items,...(info.nights&&q.nights<info.nights?["NOTE: This suggested route is longer than the selected stay. Adapt it to your actual dates."]:[]),"","DRIVING LINKS (external service; verify conditions)",...(L.directions[route.value]||[]).map(x=>x.label+": "+x.url),"","Check official conditions: https://511.alaska.gov/ and https://www.nps.gov/state/ak/index.htm","Vehicle camping directory: https://dnr.alaska.gov/parks/units/campsitelist.htm and https://www.nps.gov/dena/planyourvisit/campground-riley.htm","Exit Glacier is tent-only: https://www.nps.gov/kefj/planyourvisit/campgrounds.htm"].join("\n");
     try{const url=URL.createObjectURL(new Blob([summary],{type:"text/plain;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="little-north-trip-plan.txt";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent="Trip summary download requested. No information sent."}catch(err){status.textContent="Download unavailable in this browser; your estimate remains visible."}
   });
   const fuel=$("fuel-form"),output=$("fuel-result");
@@ -50,5 +61,6 @@
   fuel.addEventListener("input",fuelRefresh);fuel.addEventListener("submit",e=>{e.preventDefault();fuelRefresh()});fuel.addEventListener("reset",()=>setTimeout(fuelRefresh,0));
   const share=$("share-preview"),shareStatus=$("share-status"),shareUrl=$("share-url");
   share.addEventListener("click",async()=>{try{if(!navigator.clipboard||typeof navigator.clipboard.writeText!=="function")throw Error("Clipboard unavailable");await navigator.clipboard.writeText(shareUrl.href);shareStatus.textContent="Preview link copied. Share it with anyone."}catch(e){shareStatus.textContent="Copy or share the preview link above using your browser."}});
+  document.querySelectorAll('a[href="#photo-credits"]').forEach(a=>a.addEventListener("click",()=>{$("photo-credits").open=true}));
   fuelRefresh();refresh();
 })();
